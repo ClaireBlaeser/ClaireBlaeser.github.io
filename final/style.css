@@ -207,7 +207,6 @@ body {
     gap: var(--spacing-xl);
     padding: var(--spacing-md);
     
-    /* Hidden by default until JS adds .is-visible */
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
@@ -272,7 +271,7 @@ body {
 /* ==========================================================================
    Responsive Mobile Layout (400px Vertical Sketches: part2-2 & part3-2)
    ========================================================================== */
-@media (max-width: 768px) {
+@media (max-width: 400px) {
     body {
         padding: var(--spacing-sm);
         align-items: stretch;

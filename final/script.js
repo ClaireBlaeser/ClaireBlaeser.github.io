@@ -20,6 +20,24 @@ btnDone.addEventListener("click", function(){
     alert("Your phone number is: " + phoneNumber);
 });
 
+document.addEventListener("keydown", function(event) {
+    if (event.code === "Space") {
+        addNumberAboveArrow();
+    } else if (event.key === "Backspace" || event.key === "Delete" ) {
+        removeNumberAboveArrow();
+    }
+});
+
+function restart() {
+    done = false;
+    moveRight = true;
+    arrowPosition = 5;
+    arrowSpeed = 1;
+    phoneNumber = [];
+    popAction.classList.remove("is-visible");  
+    updatePhoneNumberDisplay(); 
+}
+
 setInterval(function() {
     if (done){
         return;
@@ -43,14 +61,6 @@ setInterval(function() {
     console.log(arrowPosition);
 }, 20);
 
-function restart() {
-    done = false;
-    moveRight = true;
-    arrowPosition = 0;
-    arrowSpeed = 1;
-    phoneNumber = [];
-}
-
 function numAboveArrow(){
     let num = Math.floor(arrowPosition / 10);
     return num;
@@ -73,9 +83,12 @@ function updatePhoneNumberDisplay(){
         spaces[i] = phoneNumber[i];
     }
     page.textContent = "("+spaces[0]+spaces[1]+spaces[2]+") "+spaces[3]+spaces[4]+spaces[5]+"-"+spaces[6]+spaces[7]+spaces[8]+spaces[9];
+
+    if (phoneNumber.length === 10) {
+        done = true;
+        popAction.classList.add("is-visible");
+    }  
 }
-
-
 
 
 updatePhoneNumberDisplay();
