@@ -70,15 +70,17 @@ function addNumberAboveArrow(){
     let num = numAboveArrow();
     phoneNumber.push(num);
     updatePhoneNumberDisplay();
+    arrowSpeed += 0.35;
 }
 
 function removeNumberAboveArrow(){
     phoneNumber.pop();
     updatePhoneNumberDisplay();
+    arrowSpeed -= 0.35;
 }
 
 function updatePhoneNumberDisplay(){
-    let spaces = ["", "", "", "", "", "", "", "", "", ""];
+    let spaces = ["_", "_", "_", "_", "_", "_", "_", "_", "_", "_"];
     for (let i = 0; i < phoneNumber.length; i++) {
         spaces[i] = phoneNumber[i];
     }
