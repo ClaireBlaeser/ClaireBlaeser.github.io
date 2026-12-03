@@ -70,13 +70,23 @@ function addNumberAboveArrow(){
     let num = numAboveArrow();
     phoneNumber.push(num);
     updatePhoneNumberDisplay();
-    arrowSpeed += 0.35;
+    if (arrowSpeed < 1) {
+        arrowSpeed =1;
+    }
+    else{
+        arrowSpeed += 0.35;
+    }
 }
 
 function removeNumberAboveArrow(){
     phoneNumber.pop();
     updatePhoneNumberDisplay();
-    arrowSpeed -= 0.35;
+    if (arrowSpeed < 1.35) {
+        arrowSpeed = 1;
+    }
+    else{
+        arrowSpeed -= 0.35;
+    }
 }
 
 function updatePhoneNumberDisplay(){
