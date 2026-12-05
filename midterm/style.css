@@ -101,7 +101,7 @@ h3 {
 
 .link {
     color: var(--color-secondary);
-    text-decoration: none;
+    text-decoration: underline;
     transition: color 0.3s ease, text-decoration-color 0.3s;
     font-family: var(--font-secondary);
 }
@@ -205,9 +205,10 @@ header{
 
 .nav li a.activepage {
     font-weight: bold;
-    color: var(--color-accent);
+    color: var(--color-highlight);
     text-decoration: underline;
     background-color: color-mix(in srgb, var(--color-neutral) 80%, transparent);
+    text-decoration-color: var(--color-accent);
 }
 
 .dropdown {
